@@ -26,8 +26,8 @@
     },
     {
       "id": "product-tasting-kit",
-      "description": "Una tabla de degustación de lujo con diferentes tipos de jamón, queso y aceitunas.",
-      "imageUrl": "https://images.unsplash.com/photo-1551028150-64b9f398f67b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaGFyY3V0ZXJpZSUyMHBsYXR0ZXJ8ZW58MHx8fHwxNzY0MDk0OTA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Una tabla de degustación de lujo con diferentes tipos de jamón, con un veteado y brillo espectaculares.",
+      "imageUrl": "https://images.unsplash.com/photo-1606824383183-b7b4d3f3f56d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzcGFuaXNoJTIwaGFtfGVufDB8fHx8MTc2NTI4NjQwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "charcuterie platter"
     },
     {
@@ -39,8 +39,8 @@
     {
       "id": "product-limited-edition",
       "description": "Un jamón de edición limitada en un soporte de diseño, con un cuchillo profesional al lado, simbolizando exclusividad.",
-      "imageUrl": "https://images.unsplash.com/photo-1546960920-cbebc0d517b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzbGljaW5nJTIwaGFtfGVufDB8fHx8MTc2NDA4MjgwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "slicing ham"
+      "imageUrl": "https://images.unsplash.com/photo-1609478721752-5511e4000252?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjdXJpbmclMjBoYW1zfGVufDB8fHx8MTc2NDA4MjgwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "curing ham"
     },
     {
       "id": "avatar-1",
