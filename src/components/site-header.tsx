@@ -1,0 +1,106 @@
+'use client';
+
+import Link from 'next/link';
+import {
+  Menu,
+  ShoppingCart,
+  User,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { JamonIcon } from './icons';
+import { useCart } from '@/hooks/use-cart';
+import { Badge } from './ui/badge';
+
+const navLinks = [
+  { href: '/', label: 'Inicio' },
+  { href: '/jamones', label: 'Jamones' },
+  { href: '/blog', label: 'Degustación' },
+  { href: '/contacto', label: 'Contacto' },
+  { href: '/ai-generator', label: 'Generador AI' },
+];
+
+export function SiteHeader() {
+  const { itemCount } = useCart();
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 items-center">
+        <div className="mr-4 hidden md:flex">
+          <Link href="/" className="mr-6 flex items-center space-x-2">
+            <JamonIcon className="h-6 w-6 text-primary" />
+            <span className="hidden font-bold sm:inline-block font-headline">
+              Jamón Delicatessen
+            </span>
+          </Link>
+          <nav className="flex items-center space-x-6 text-sm font-medium">
+            {navLinks.map(({ href, label }) => (
+              <Link
+                key={label}
+                href={href}
+                className="transition-colors hover:text-foreground/80 text-foreground/60"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden"
+              aria-label="Toggle Navigation"
+            >
+              <Menu className="h-6 w-6" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left">
+            <div className="flex flex-col space-y-4">
+              <Link href="/" className="flex items-center space-x-2">
+                <JamonIcon className="h-6 w-6 text-primary" />
+                <span className="font-bold font-headline">Jamón Delicatessen</span>
+              </Link>
+              <nav className="flex flex-col space-y-2">
+                {navLinks.map(({ href, label }) => (
+                  <Link
+                    key={label}
+                    href={href}
+                    className="px-2 py-1 text-lg"
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          </SheetContent>
+        </Sheet>
+        
+        <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
+          <div className="w-full flex-1 md:w-auto md:flex-none">
+            {/* Search can go here */}
+          </div>
+          <nav className="flex items-center space-x-2">
+            <Button asChild variant="ghost" size="icon">
+              <Link href="/cart">
+                <ShoppingCart className="h-5 w-5" />
+                {itemCount > 0 && (
+                  <Badge variant="destructive" className="absolute top-0 right-0 h-5 w-5 p-0 flex items-center justify-center text-xs">
+                    {itemCount}
+                  </Badge>
+                )}
+                <span className="sr-only">Shopping Cart</span>
+              </Link>
+            </Button>
+            <Button variant="ghost" size="icon">
+              <User className="h-5 w-5" />
+              <span className="sr-only">User Account</span>
+            </Button>
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
+}

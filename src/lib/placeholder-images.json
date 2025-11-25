@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-jamon",
+      "description": "Closeup of glistening, perfectly sliced jamón ibérico.",
+      "imageUrl": "https://images.unsplash.com/photo-1542002976-c3be9b105508?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzbGljZWQlMjBoYW18ZW58MHx8fHwxNzY0MDM2NjQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sliced ham"
+    },
+    {
+      "id": "tradition-dehesa",
+      "description": "Iberian pigs grazing in a sunlit dehesa with oak trees.",
+      "imageUrl": "https://images.unsplash.com/photo-1624350272806-7af5919b2465?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpYmVyaWFuJTIwcGFzdHVyZXxlbnwwfHx8fDE3NjQwODI4MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "iberian pasture"
+    },
+    {
+      "id": "product-pata-negra",
+      "description": "A full leg of Jamón Ibérico de Bellota on a stand.",
+      "imageUrl": "https://images.unsplash.com/photo-1609604820237-4cd9638aa43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3aG9sZSUyMGhhbXxlbnwwfHx8fDE3NjQwODI4MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "whole ham"
+    },
+    {
+      "id": "product-paleta",
+      "description": "A smaller paleta (ham shoulder) ready to be carved.",
+      "imageUrl": "https://images.unsplash.com/photo-1760368104193-c960eb4a5c75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYW0lMjBzaG91bGRlcnxlbnwwfHx8fDE3NjQwODI4MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ham shoulder"
+    },
+    {
+      "id": "product-tasting-kit",
+      "description": "An elegant tasting kit with various cuts of jamón.",
+      "imageUrl": "https://images.unsplash.com/photo-1616981733950-15dba222f13e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaGFyY3V0ZXJpZSUyMGJvYXJkfGVufDB8fHx8MTc2NDA4MjgwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "charcuterie board"
+    },
+    {
+      "id": "product-loncheado",
+      "description": "A vacuum-sealed pack of pre-sliced jamón.",
+      "imageUrl": "https://images.unsplash.com/photo-1569696074196-402ff5882e23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYWNrYWdlZCUyMGhhbXxlbnwwfHx8fDE3NjQwODI4MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "packaged ham"
+    },
+    {
+      "id": "avatar-1",
+      "description": "Avatar for a customer testimonial.",
+      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjQwMzQxODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "avatar-2",
+      "description": "Avatar for a customer testimonial.",
+      "imageUrl": "https://images.unsplash.com/photo-1692736475357-7c18bfbb808b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc2NDAxNDc4M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman smiling"
+    },
+    {
+      "id": "avatar-3",
+      "description": "Avatar for a customer testimonial.",
+      "imageUrl": "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc2Mzk3MjcxMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man smiling"
+    },
+    {
+      "id": "blog-pairing",
+      "description": "A platter of jamón paired with red wine and cheese.",
+      "imageUrl": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3aW5lJTIwcGFpcmluZ3xlbnwwfHx8fDE3NjQwODI4MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wine pairing"
+    },
+    {
+      "id": "blog-carving",
+      "description": "A master carver expertly slicing a leg of ham.",
+      "imageUrl": "https://images.unsplash.com/photo-1546960920-cbebc0d517b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzbGljaW5nJTIwaGFtfGVufDB8fHx8MTc2NDA4MjgwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "slicing ham"
+    },
+    {
+      "id": "blog-history",
+      "description": "An old cellar with hams hanging to cure.",
+      "imageUrl": "https://images.unsplash.com/photo-1609478721752-5511e4000252?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjdXJpbmclMjBoYW1zfGVufDB8fHx8MTc2NDA4MjgwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "curing hams"
+    }
+  ]
 }
