@@ -1,3 +1,4 @@
+
 import type { Product, BlogPost } from '@/lib/types';
 
 export const products: Product[] = [
@@ -5,28 +6,35 @@ export const products: Product[] = [
     id: 'pata-negra-100-bellota',
     name: 'Pata Negra 100% Bellota',
     price: 450.0,
-    description: 'The finest grade of jamón ibérico, from free-range, acorn-fed pigs. Cured for 48 months.',
+    description: 'La joya de la corona. Jamón de cerdo 100% ibérico criado en libertad y alimentado con bellotas. Curación de 48 meses.',
     imageId: 'product-pata-negra',
+  },
+  {
+    id: 'edicion-limitada-reserva-especial',
+    name: 'Jamón de Bellota 100% Ibérico - Edición Limitada',
+    price: 680.0,
+    description: 'Una selección de piezas únicas de añadas excepcionales. Curación de más de 60 meses en bodega natural. Producción muy limitada.',
+    imageId: 'product-limited-edition',
   },
   {
     id: 'paleta-cebo-campo',
     name: 'Paleta de Cebo de Campo',
     price: 180.0,
-    description: 'A flavorful ham shoulder from pigs that have roamed freely. Cured for 24 months.',
+    description: 'Una sabrosa paleta de cerdos que han campeado libremente. Curación de 24 meses para un sabor intenso.',
     imageId: 'product-paleta',
   },
   {
     id: 'kit-degustacion-gourmet',
     name: 'Kit de Degustación Gourmet',
     price: 95.0,
-    description: 'Experience a variety of our best cuts, hand-sliced and ready to enjoy. Perfect for special occasions.',
+    description: 'Una experiencia sensorial con una variedad de nuestros mejores cortes, loncheados a mano y listos para disfrutar.',
     imageId: 'product-tasting-kit',
   },
   {
     id: 'loncheado-iberico',
-    name: 'Loncheado Ibérico',
+    name: 'Loncheado Ibérico de Bellota',
     price: 25.0,
-    description: 'Convenient, machine-sliced jamón ibérico, perfect for everyday indulgence. 100g pack.',
+    description: 'La forma más cómoda de disfrutar de un jamón ibérico excepcional. Perfecto para el día a día. Sobre de 100g.',
     imageId: 'product-loncheado',
   },
 ];

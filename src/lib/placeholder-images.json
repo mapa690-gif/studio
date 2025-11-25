@@ -2,39 +2,45 @@
   "placeholderImages": [
     {
       "id": "hero-jamon",
-      "description": "Closeup of glistening, perfectly sliced jamón ibérico.",
-      "imageUrl": "https://images.unsplash.com/photo-1542002976-c3be9b105508?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzbGljZWQlMjBoYW18ZW58MHx8fHwxNzY0MDM2NjQ2fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "sliced ham"
+      "description": "Exquisitas lonchas de jamón ibérico de bellota presentadas con elegancia sobre una pizarra oscura.",
+      "imageUrl": "https://images.unsplash.com/photo-1620288594247-a8b2f7a6a1f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxqYW1vbiUyMGliZXJpY298ZW58MHx8fHwxNzY0MDk0NjU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "iberico ham"
     },
     {
       "id": "tradition-dehesa",
-      "description": "Iberian pigs grazing in a sunlit dehesa with oak trees.",
+      "description": "Cerdos ibéricos pastando al atardecer en una dehesa bañada por el sol.",
       "imageUrl": "https://images.unsplash.com/photo-1624350272806-7af5919b2465?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpYmVyaWFuJTIwcGFzdHVyZXxlbnwwfHx8fDE3NjQwODI4MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "iberian pasture"
     },
     {
       "id": "product-pata-negra",
-      "description": "A full leg of Jamón Ibérico de Bellota on a stand.",
-      "imageUrl": "https://images.unsplash.com/photo-1609604820237-4cd9638aa43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3aG9sZSUyMGhhbXxlbnwwfHx8fDE3NjQwODI4MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "whole ham"
+      "description": "Primer plano de una pata de jamón ibérico de bellota en un jamonero, mostrando su intenso color y veteado.",
+      "imageUrl": "https://images.unsplash.com/photo-1588628042984-7a1ae3309392?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxqYW1vbiUyMGliZXJpY298ZW58MHx8fHwxNzY0MDk0NjU3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "iberico ham"
     },
     {
       "id": "product-paleta",
-      "description": "A smaller paleta (ham shoulder) ready to be carved.",
-      "imageUrl": "https://images.unsplash.com/photo-1760368104193-c960eb4a5c75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYW0lMjBzaG91bGRlcnxlbnwwfHx8fDE3NjQwODI4MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "Una paleta ibérica perfectamente curada, lista para ser cortada en finas lonchas.",
+      "imageUrl": "https://images.unsplash.com/photo-1599384534055-bdc1da645c71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxqYW1vbiUyMHNlcnJhbm98ZW58MHx8fHwxNzY0MDk1MjIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "ham shoulder"
     },
     {
       "id": "product-tasting-kit",
-      "description": "An elegant tasting kit with various cuts of jamón.",
-      "imageUrl": "https://images.unsplash.com/photo-1616981733950-15dba222f13e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaGFyY3V0ZXJpZSUyMGJvYXJkfGVufDB8fHx8MTc2NDA4MjgwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "charcuterie board"
+      "description": "Una tabla de degustación de lujo con diferentes tipos de jamón, queso y aceitunas.",
+      "imageUrl": "https://images.unsplash.com/photo-1551028150-64b9f398f67b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjaGFyY3V0ZXJpZSUyMHBsYXR0ZXJ8ZW58MHx8fHwxNzY0MDk0OTA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "charcuterie platter"
     },
     {
       "id": "product-loncheado",
-      "description": "A vacuum-sealed pack of pre-sliced jamón.",
-      "imageUrl": "https://images.unsplash.com/photo-1569696074196-402ff5882e23?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwYWNrYWdlZCUyMGhhbXxlbnwwfHx8fDE3NjQwODI4MDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "packaged ham"
+      "description": "Un plato de jamón ibérico recién cortado, listo para servir, con un brillo irresistible.",
+      "imageUrl": "https://images.unsplash.com/photo-1574992404586-e0d8f78b10bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzbGljZWQlMjBqYW1vbnxlbnwwfHx8fDE3NjQwOTUwODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sliced jamon"
+    },
+    {
+      "id": "product-limited-edition",
+      "description": "Un jamón de edición limitada en un soporte de diseño, con un cuchillo profesional al lado, simbolizando exclusividad.",
+      "imageUrl": "https://images.unsplash.com/photo-1546960920-cbebc0d517b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzbGljaW5nJTIwaGFtfGVufDB8fHx8MTc2NDA4MjgwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "slicing ham"
     },
     {
       "id": "avatar-1",
