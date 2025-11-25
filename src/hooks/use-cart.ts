@@ -40,7 +40,11 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('cart', JSON.stringify(cartItems));
+    try {
+      localStorage.setItem('cart', JSON.stringify(cartItems));
+    } catch (error) {
+      console.error("Failed to set cart in localStorage", error);
+    }
   }, [cartItems]);
 
   const addToCart = useCallback(
