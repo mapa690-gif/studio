@@ -53,7 +53,7 @@ export default function Home() {
           />
         )}
         <div className="container max-w-4xl px-4">
-          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold leading-tight drop-shadow-lg text-primary">
+          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold leading-tight drop-shadow-lg text-red-800">
             El Auténtico Sabor de la Dehesa.
           </h1>
           <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md">
