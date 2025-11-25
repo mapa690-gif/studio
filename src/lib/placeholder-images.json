@@ -27,14 +27,14 @@
     {
       "id": "product-tasting-kit",
       "description": "Una tabla de degustación de lujo con diferentes tipos de jamón, con un veteado y brillo espectaculares.",
-      "imageUrl": "https://images.unsplash.com/photo-1606824383183-b7b4d3f3f56d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzcGFuaXNoJTIwaGFtfGVufDB8fHx8MTc2NTI4NjQwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "charcuterie platter"
+      "imageUrl": "https://images.unsplash.com/photo-1574992404586-e0d8f78b10bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzbGljZWQlMjBqYW1vbnxlbnwwfHx8fDE3NjQwOTUwODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sliced ham"
     },
     {
       "id": "product-loncheado",
       "description": "Un plato de jamón ibérico recién cortado, listo para servir, con un brillo irresistible.",
-      "imageUrl": "https://images.unsplash.com/photo-1574992404586-e0d8f78b10bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzbGljZWQlMjBqYW1vbnxlbnwwfHx8fDE3NjQwOTUwODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "sliced jamon"
+      "imageUrl": "https://images.unsplash.com/photo-1606824383183-b7b4d3f3f56d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzcGFuaXNoJTIwaGFtfGVufDB8fHx8MTc2NTI4NjQwN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spanish ham"
     },
     {
       "id": "product-limited-edition",
