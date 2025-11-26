@@ -26,13 +26,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'picsum.photos',
         port: '',
-        pathname: '/**',
+pathname: '/**',
       },
       {
-        protocol: 'https',
-        hostname: 'www.carnicerianieto.es',
-        port: '',
-        pathname: '/**',
+        protocol: 'https'
       },
       {
         protocol: 'https',
@@ -55,6 +52,12 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'www.espagne-gourmet.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.pinimg.com',
         port: '',
         pathname: '/**',
       },
