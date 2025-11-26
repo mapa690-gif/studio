@@ -54,12 +54,6 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'i.pinimg.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
         hostname: 'www.espagne-gourmet.com',
         port: '',
         pathname: '/**',
@@ -82,6 +76,9 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https'
+      }
     ],
   },
 };
