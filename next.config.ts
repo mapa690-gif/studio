@@ -29,9 +29,6 @@ const nextConfig: NextConfig = {
 pathname: '/**',
       },
       {
-        protocol: 'https'
-      },
-      {
         protocol: 'https',
         hostname: 'www.jamonpurobellota.com',
         port: '',
@@ -76,6 +73,12 @@ pathname: '/**',
       {
         protocol: 'https',
         hostname: 'efeagro.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.carnicerianieto.es',
         port: '',
         pathname: '/**',
       }
