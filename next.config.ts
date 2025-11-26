@@ -75,9 +75,6 @@ const nextConfig: NextConfig = {
         hostname: 'efeagro.com',
         port: '',
         pathname: '/**',
-      },
-      {
-        protocol: 'https'
       }
     ],
   },
