@@ -13,11 +13,11 @@ import { useCart } from '@/hooks/use-cart';
 import { Badge } from './ui/badge';
 
 const navLinks = [
-  { href: '/', label: 'Inicio' },
-  { href: '/jamones', label: 'Jamones' },
-  { href: '/blog', label: 'Degustación' },
-  { href: '/contacto', label: 'Contacto' },
-  { href: '/ai-generator', label: 'Generador AI' },
+  { href: '/', label: 'Inici' },
+  { href: '/jamones', label: 'Catàleg' },
+  { href: '/qui-som', label: 'Qui Som' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contacto', label: 'Contacte' },
 ];
 
 export function SiteHeader() {
@@ -30,7 +30,7 @@ export function SiteHeader() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <JamonIcon className="h-6 w-6 text-primary" />
             <span className="hidden font-bold sm:inline-block font-headline">
-              Jamón Delicatessen
+              FCT Gourmet
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
@@ -61,7 +61,7 @@ export function SiteHeader() {
             <div className="flex flex-col space-y-4">
               <Link href="/" className="flex items-center space-x-2">
                 <JamonIcon className="h-6 w-6 text-primary" />
-                <span className="font-bold font-headline">Jamón Delicatessen</span>
+                <span className="font-bold font-headline">FCT Gourmet</span>
               </Link>
               <nav className="flex flex-col space-y-2">
                 {navLinks.map(({ href, label }) => (
