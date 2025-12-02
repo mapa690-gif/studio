@@ -45,22 +45,22 @@ export default function ContactoPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form className="space-y-6">
+              <form action="https://formspree.io/f/xovgwkaq" method="POST" className="space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="name">Nombre</Label>
-                  <Input id="name" placeholder="Tu nombre" />
+                  <Input id="name" name="name" placeholder="Tu nombre" required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Correo Electrónico</Label>
-                  <Input id="email" type="email" placeholder="tu@email.com" />
+                  <Input id="email" name="email" type="email" placeholder="tu@email.com" required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="subject">Asunto</Label>
-                  <Input id="subject" placeholder="Asunto de tu mensaje" />
+                  <Input id="subject" name="subject" placeholder="Asunto de tu mensaje" required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="message">Mensaje</Label>
-                  <Textarea id="message" placeholder="Escribe tu mensaje aquí..." rows={5} />
+                  <Textarea id="message" name="message" placeholder="Escribe tu mensaje aquí..." rows={5} required />
                 </div>
                 <Button type="submit" className="w-full" size="lg">Enviar Mensaje</Button>
               </form>
