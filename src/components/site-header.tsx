@@ -13,11 +13,11 @@ import { useCart } from '@/hooks/use-cart';
 import { Badge } from './ui/badge';
 
 const navLinks = [
-  { href: '/', label: 'Inici' },
-  { href: '/jamones', label: 'Catàleg' },
-  { href: '/qui-som', label: 'Qui Som' },
+  { href: '/', label: 'Inicio' },
+  { href: '/jamones', label: 'Catálogo' },
+  { href: '/qui-som', label: 'Quiénes Somos' },
   { href: '/blog', label: 'Blog' },
-  { href: '/contacto', label: 'Contacte' },
+  { href: '/contacto', label: 'Contacto' },
 ];
 
 export function SiteHeader() {

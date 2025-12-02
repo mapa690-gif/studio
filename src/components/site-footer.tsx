@@ -13,41 +13,41 @@ export function SiteFooter() {
             <span className="font-bold font-headline">FCT Gourmet</span>
           </Link>
           <p className="text-sm text-muted-foreground">
-            El auténtic sabor de la dehesa, directo a tu mesa.
+            El auténtico sabor de la dehesa, directo a tu mesa.
           </p>
         </div>
 
         <div>
-          <h3 className="font-headline font-semibold mb-4">Navegació</h3>
+          <h3 className="font-headline font-semibold mb-4">Navegación</h3>
           <ul className="space-y-2">
-            <li><Link href="/jamones" className="text-sm hover:text-primary transition-colors">Catàleg</Link></li>
+            <li><Link href="/jamones" className="text-sm hover:text-primary transition-colors">Catálogo</Link></li>
             <li><Link href="/blog" className="text-sm hover:text-primary transition-colors">Blog</Link></li>
-            <li><Link href="/qui-som" className="text-sm hover:text-primary transition-colors">Qui Som</Link></li>
-            <li><Link href="/contacto" className="textsm hover:text-primary transition-colors">Contacte</Link></li>
+            <li><Link href="/qui-som" className="text-sm hover:text-primary transition-colors">Quiénes Somos</Link></li>
+            <li><Link href="/contacto" className="text-sm hover:text-primary transition-colors">Contacto</Link></li>
           </ul>
         </div>
         
         <div>
           <h3 className="font-headline font-semibold mb-4">Legal</h3>
           <ul className="space-y-2">
-            <li><Link href="#" className="text-sm hover:text-primary transition-colors">Avís Legal</Link></li>
-            <li><Link href="#" className="text-sm hover:text-primary transition-colors">Política de Privacitat</Link></li>
-            <li><Link href="#" className="text-sm hover:text-primary transition-colors">Política de Cookies</Link></li>
+            <li><Link href="/legal/aviso-legal" className="text-sm hover:text-primary transition-colors">Aviso Legal</Link></li>
+            <li><Link href="/legal/privacidad" className="text-sm hover:text-primary transition-colors">Política de Privacidad</Link></li>
+            <li><Link href="/legal/cookies" className="text-sm hover:text-primary transition-colors">Política de Cookies</Link></li>
           </ul>
         </div>
         
         <div>
           <h3 className="font-headline font-semibold mb-4">Newsletter</h3>
-          <p className="text-sm text-muted-foreground mb-2">Subscriu-te i rep ofertes exclusives.</p>
+          <p className="text-sm text-muted-foreground mb-2">Suscríbete y recibe ofertas exclusivas.</p>
           <form className="flex space-x-2">
             <Input type="email" placeholder="tu@email.com" className="bg-background" />
-            <Button type="submit">Subscriure</Button>
+            <Button type="submit">Suscribir</Button>
           </form>
         </div>
       </div>
       <div className="border-t">
         <div className="container py-4 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} FCT Gourmet. Tots els drets reservats.
+          © {new Date().getFullYear()} FCT Gourmet. Todos los derechos reservados.
         </div>
       </div>
     </footer>
