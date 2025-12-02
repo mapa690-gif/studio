@@ -42,7 +42,7 @@ pathname: '/**',
         pathname: '/**',
       },
       {
-        protocol: 'httpss',
+        protocol: 'https',
         hostname: 'www.espagne-gourmet.com',
         port: '',
         pathname: '/**',
