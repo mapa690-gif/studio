@@ -5,7 +5,6 @@ import {
   Menu,
   ShoppingCart,
   User,
-  Truck,
   Share2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
