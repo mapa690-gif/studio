@@ -6,7 +6,6 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2, Search, Package, MapPin, Calendar, CheckCircle } from 'lucide-react';
-import { Progress } from '@/components/ui/progress';
 
 type ShipmentStatus = 'En magatzem' | 'En trànsit' | 'Lliurat';
 
