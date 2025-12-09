@@ -5,13 +5,15 @@ import {
   Menu,
   ShoppingCart,
   User,
-  Truck
+  Truck,
+  Share2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { JamonIcon } from './icons';
 import { useCart } from '@/hooks/use-cart';
 import { Badge } from './ui/badge';
+import { useToast } from '@/hooks/use-toast';
 
 const navLinks = [
   { href: '/', label: 'Inicio' },
@@ -24,6 +26,24 @@ const navLinks = [
 
 export function SiteHeader() {
   const { itemCount } = useCart();
+  const { toast } = useToast();
+
+  const handleShare = () => {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+      toast({
+        title: "¡Enlace copiado!",
+        description: "Ya puedes compartir la página donde quieras.",
+      });
+    }).catch(err => {
+      console.error('Failed to copy: ', err);
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "No se pudo copiar el enlace.",
+      });
+    });
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -85,6 +105,10 @@ export function SiteHeader() {
             {/* Search can go here */}
           </div>
           <nav className="flex items-center space-x-2">
+            <Button variant="ghost" size="icon" onClick={handleShare}>
+              <Share2 className="h-5 w-5" />
+              <span className="sr-only">Compartir</span>
+            </Button>
             <Button asChild variant="ghost" size="icon">
               <Link href="/cart">
                 <ShoppingCart className="h-5 w-5" />
