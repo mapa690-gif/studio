@@ -5,6 +5,7 @@ import {
   Menu,
   ShoppingCart,
   User,
+  Truck
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -18,6 +19,7 @@ const navLinks = [
   { href: '/qui-som', label: 'Quiénes Somos' },
   { href: '/blog', label: 'Blog' },
   { href: '/contacto', label: 'Contacto' },
+  { href: '/tracking', label: 'Seguimiento' },
 ];
 
 export function SiteHeader() {
