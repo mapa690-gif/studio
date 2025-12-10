@@ -10,7 +10,7 @@ import { Loader2, Search, Package, MapPin, Calendar, CheckCircle } from 'lucide-
 type ShipmentStatus = 'En magatzem' | 'En trànsit' | 'Lliurat';
 
 type ShipmentData = {
-  tracking_code: string;
+  code: string;
   origen: string;
   desti: string;
   eta: string;
@@ -40,20 +40,24 @@ export default function TrackingPage() {
     setError(null);
     setShipment(null);
 
+    console.log("Cercant codi:", trackingCode);
+
     try {
-      const response = await fetch(`https://sheetdb.io/api/v1/da08cqikrhmpb/search?tracking_code=${trackingCode}`);
+      const response = await fetch(`https://sheetdb.io/api/v1/da08cqikrhmpb/search?code=${trackingCode}`);
+      
       if (!response.ok) {
-        throw new Error('Error al contactar con el servidor.');
+        throw new Error('Error de connexió.');
       }
       const data: ShipmentData[] = await response.json();
+      console.log("Dades rebudes:", data);
 
       if (data.length > 0) {
         setShipment(data[0]);
       } else {
-        setError('Codi no trobat. Revisa el código e inténtalo de nuevo.');
+        setError('No hem trobat cap enviament amb aquest codi.');
       }
     } catch (err) {
-      setError('Ha ocurrido un error inesperado. Por favor, inténtalo más tarde.');
+      setError('Error connectant amb el servidor.');
       console.error(err);
     } finally {
       setIsLoading(false);
@@ -66,7 +70,7 @@ export default function TrackingPage() {
     <div className="bg-background">
       <div className="container mx-auto max-w-4xl py-12 md:py-20">
         <header className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">Localiza el teu enviament</h1>
+          <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">Localitza el teu enviament</h1>
           <p className="mt-4 text-lg text-muted-foreground">
             Introduce tu código de seguimiento para ver el estado actual de tu pedido.
           </p>
@@ -112,7 +116,7 @@ export default function TrackingPage() {
               <CardTitle className="flex items-center justify-between font-headline text-2xl">
                 <span>Resultado del Envío</span>
                 <span className="text-sm font-mono text-muted-foreground bg-secondary px-2 py-1 rounded">
-                  {shipment.tracking_code}
+                  {shipment.code}
                 </span>
               </CardTitle>
             </CardHeader>
