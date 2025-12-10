@@ -7,21 +7,21 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Loader2, Search, Package, MapPin, Calendar, CheckCircle } from 'lucide-react';
 
-type ShipmentStatus = 'En magatzem' | 'En trànsit' | 'Lliurat';
+type ShipmentStatus = 'EN CIRCULACIÓ' | 'MAGATZEM' | 'LLIURAT';
 
 type ShipmentData = {
-  code: string;
-  origen: string;
-  desti: string;
+  tracking_code: string;
+  origin: string;
+  destination: string;
   eta: string;
-  estat: ShipmentStatus;
-  ubicacio_actual: string;
+  status: ShipmentStatus;
+  location: string;
 };
 
 const statusConfig: Record<ShipmentStatus, { progress: number; color: string; label: string }> = {
-  'En magatzem': { progress: 10, color: 'bg-yellow-500', label: 'En almacén' },
-  'En trànsit': { progress: 50, color: 'bg-blue-500', label: 'En tránsito' },
-  'Lliurat': { progress: 100, color: 'bg-green-500', label: 'Entregado' },
+  'MAGATZEM': { progress: 10, color: 'bg-yellow-500', label: 'En almacén' },
+  'EN CIRCULACIÓ': { progress: 50, color: 'bg-blue-500', label: 'En tránsito' },
+  'LLIURAT': { progress: 100, color: 'bg-green-500', label: 'Entregado' },
 };
 
 export default function TrackingPage() {
@@ -43,7 +43,7 @@ export default function TrackingPage() {
     console.log("Cercant codi:", trackingCode);
 
     try {
-      const response = await fetch(`https://sheetdb.io/api/v1/da08cqikrhmpb/search?code=${trackingCode}`);
+      const response = await fetch(`https://sheetdb.io/api/v1/da08cqikrhmpb/search?tracking_code=${trackingCode}`);
       
       if (!response.ok) {
         throw new Error('Error de connexió.');
@@ -52,7 +52,20 @@ export default function TrackingPage() {
       console.log("Dades rebudes:", data);
 
       if (data.length > 0) {
-        setShipment(data[0]);
+        // Handle potential typos from the sheet like 'EN CIIRCULACI'
+        const rawStatus = data[0].status.toUpperCase().replace('II', 'I');
+        let normalizedStatus: ShipmentStatus;
+        if (rawStatus.includes('CIRCULACI')) {
+            normalizedStatus = 'EN CIRCULACIÓ';
+        } else if (rawStatus === 'MAGATZEM') {
+            normalizedStatus = 'MAGATZEM';
+        } else if (rawStatus === 'LLIURAT') {
+            normalizedStatus = 'LLIURAT';
+        } else {
+            throw new Error(`Estat desconegut: ${data[0].status}`);
+        }
+        
+        setShipment({ ...data[0], status: normalizedStatus });
       } else {
         setError('No hem trobat cap enviament amb aquest codi.');
       }
@@ -64,7 +77,7 @@ export default function TrackingPage() {
     }
   };
 
-  const currentStatus = shipment ? statusConfig[shipment.estat] : null;
+  const currentStatus = shipment ? statusConfig[shipment.status] : null;
   
   return (
     <div className="bg-background">
@@ -83,7 +96,7 @@ export default function TrackingPage() {
                 type="text"
                 value={trackingCode}
                 onChange={(e) => setTrackingCode(e.target.value)}
-                placeholder="Ej: FCTG-12345"
+                placeholder="Ej: KLK-923"
                 className="flex-grow text-lg"
               />
               <Button type="submit" disabled={isLoading} size="lg">
@@ -116,7 +129,7 @@ export default function TrackingPage() {
               <CardTitle className="flex items-center justify-between font-headline text-2xl">
                 <span>Resultado del Envío</span>
                 <span className="text-sm font-mono text-muted-foreground bg-secondary px-2 py-1 rounded">
-                  {shipment.code}
+                  {shipment.tracking_code}
                 </span>
               </CardTitle>
             </CardHeader>
@@ -143,21 +156,21 @@ export default function TrackingPage() {
                   <Package className="h-5 w-5 text-primary mt-0.5" />
                   <div>
                     <p className="text-muted-foreground">Origen</p>
-                    <p className="font-medium">{shipment.origen}</p>
+                    <p className="font-medium">{shipment.origin}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <CheckCircle className="h-5 w-5 text-primary mt-0.5" />
                   <div>
                     <p className="text-muted-foreground">Destino</p>
-                    <p className="font-medium">{shipment.desti}</p>
+                    <p className="font-medium">{shipment.destination}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 text-primary mt-0.5" />
                   <div>
                     <p className="text-muted-foreground">Ubicación Actual</p>
-                    <p className="font-medium">{shipment.ubicacio_actual}</p>
+                    <p className="font-medium">{shipment.location}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
