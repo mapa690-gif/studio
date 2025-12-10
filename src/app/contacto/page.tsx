@@ -54,7 +54,7 @@ export default function ContactoPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="email">Correo Electrónico</Label>
-                  <Input id="email" name="email" type="email" placeholder="tu@email.com" required />
+                  <Input id="email" name="_replyto" type="email" placeholder="tu@email.com" required />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="subject">Asunto</Label>
