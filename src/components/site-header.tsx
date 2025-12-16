@@ -21,6 +21,7 @@ const navLinks = [
   { href: '/blog', label: 'Blog' },
   { href: '/contacto', label: 'Contacto' },
   { href: '/tracking', label: 'Seguimiento' },
+  { href: '#', label: 'Patrocinadores Oficiales' },
 ];
 
 export function SiteHeader() {
@@ -119,9 +120,11 @@ export function SiteHeader() {
                 <span className="sr-only">Shopping Cart</span>
               </Link>
             </Button>
-            <Button variant="ghost" size="icon">
-              <User className="h-5 w-5" />
-              <span className="sr-only">User Account</span>
+            <Button asChild variant="ghost" size="icon">
+              <Link href="/login">
+                <User className="h-5 w-5" />
+                <span className="sr-only">User Account</span>
+              </Link>
             </Button>
           </nav>
         </div>
