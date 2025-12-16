@@ -65,7 +65,7 @@ export default function TrackingPage() {
             throw new Error(`Estat desconegut: ${data[0].status}`);
         }
         
-        setShipment({ ...data[0], status: normalizedStatus });
+        setShipment({ ...data[0], status: normalizedStatus, tracking_code: data[0].tracking_code });
       } else {
         setError('No hem trobat cap enviament amb aquest codi.');
       }
@@ -96,7 +96,7 @@ export default function TrackingPage() {
                 type="text"
                 value={trackingCode}
                 onChange={(e) => setTrackingCode(e.target.value)}
-                placeholder="Ej: KLK-923"
+                placeholder="Ej: FCTG-12345"
                 className="flex-grow text-lg"
               />
               <Button type="submit" disabled={isLoading} size="lg">
