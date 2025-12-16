@@ -47,8 +47,8 @@ export default function DashboardPage() {
     <div className="bg-background">
       <div className="container py-12 md:py-16">
         <header className="mb-12 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">El Teu Perfil</h1>
-          <p className="mt-4 text-lg text-muted-foreground">Benvingut de nou, {userData.nom}!</p>
+          <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">Benvingut a la teva zona privada, {userData.nom}</h1>
+          <p className="mt-4 text-lg text-muted-foreground">Gestiona la teva informació i preferències.</p>
         </header>
 
         <main className="max-w-2xl mx-auto">
@@ -80,7 +80,7 @@ export default function DashboardPage() {
                 </div>
               </div>
               <Button onClick={handleLogout} variant="outline" className="w-full mt-4">
-                Tancar Sessió
+                Sortir
               </Button>
             </CardContent>
           </Card>
