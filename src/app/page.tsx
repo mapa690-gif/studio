@@ -1,5 +1,3 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -43,7 +41,7 @@ export default function Home() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative h-[60vh] md:h-[80vh] w-full flex items-center justify-center text-center text-white">
+      <section className="relative h-[60vh] md:h-[80vh] w-full flex items-center justify-center text-center text-white bg-background">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
@@ -54,14 +52,14 @@ export default function Home() {
             data-ai-hint={heroImage.imageHint}
           />
         )}
-        <div className="container max-w-4xl px-4">
-          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold leading-tight drop-shadow-lg text-primary">
-            UN JAMON DE BELLOTA PATA NEGRA 100% IBERICO
+        <div className="container max-w-4xl px-4 z-10">
+          <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold leading-tight drop-shadow-lg text-white">
+            El Arte del Jamón Ibérico
           </h1>
-          <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md">
+          <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md text-gray-200">
             Descubre la excelencia del Jamón Ibérico de Bellota, una joya gastronómica fruto de la tradición y la naturaleza.
           </p>
-          <Button asChild size="lg" className="mt-8 bg-accent text-accent-foreground hover:bg-accent/90">
+          <Button asChild size="lg" className="mt-8">
             <Link href="/jamones">Comprar Ahora</Link>
           </Button>
         </div>
@@ -70,7 +68,7 @@ export default function Home() {
       {/* Featured Products Section */}
       <section className="py-16 md:py-24 bg-background">
         <div className="container">
-          <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12 text-primary">
             Productos Estrella
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -86,7 +84,7 @@ export default function Home() {
         <div className="container">
           <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
             <div className="prose prose-lg max-w-none text-foreground">
-              <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4 text-primary">
                 Nuestra Tradición
               </h2>
               <p>
@@ -95,7 +93,7 @@ export default function Home() {
               <p>
                 La curación, un proceso lento y meticuloso en nuestras bodegas naturales, transforma cada pata en una obra de arte culinaria, un tesoro de la gastronomía española.
               </p>
-              <Button asChild variant="link" className="px-0">
+              <Button asChild variant="link" className="px-0 text-primary">
                 <Link href="/blog/historia-y-tradicion">Conoce nuestra historia</Link>
               </Button>
             </div>
@@ -118,7 +116,7 @@ export default function Home() {
       {/* Testimonials Section */}
       <section className="py-16 md:py-24 bg-background">
         <div className="container">
-          <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-12 text-primary">
             Lo que dicen nuestros clientes
           </h2>
           <Carousel

@@ -21,7 +21,6 @@ const navLinks = [
   { href: '/blog', label: 'Blog' },
   { href: '/contacto', label: 'Contacto' },
   { href: '/tracking', label: 'Seguimiento' },
-  { href: '#', label: 'Patrocinadores Oficiales' },
 ];
 
 export function SiteHeader() {
@@ -47,11 +46,11 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center">
+      <div className="container flex h-20 items-center">
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <JamonIcon className="h-6 w-6 text-primary" />
-            <span className="hidden font-bold sm:inline-block font-headline">
+            <JamonIcon className="h-8 w-8 text-primary" />
+            <span className="hidden font-bold sm:inline-block font-headline text-lg">
               FCT Gourmet
             </span>
           </Link>
@@ -60,7 +59,7 @@ export function SiteHeader() {
               <Link
                 key={label}
                 href={href}
-                className="transition-colors hover:text-foreground/80 text-foreground/60"
+                className="transition-colors hover:text-primary text-foreground/80"
               >
                 {label}
               </Link>
@@ -82,8 +81,8 @@ export function SiteHeader() {
           <SheetContent side="left">
             <div className="flex flex-col space-y-4">
               <Link href="/" className="flex items-center space-x-2">
-                <JamonIcon className="h-6 w-6 text-primary" />
-                <span className="font-bold font-headline">FCT Gourmet</span>
+                <JamonIcon className="h-8 w-8 text-primary" />
+                <span className="font-bold font-headline text-lg">FCT Gourmet</span>
               </Link>
               <nav className="flex flex-col space-y-2">
                 {navLinks.map(({ href, label }) => (
@@ -100,20 +99,20 @@ export function SiteHeader() {
           </SheetContent>
         </Sheet>
         
-        <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
+        <div className="flex flex-1 items-center justify-end space-x-2">
           <div className="w-full flex-1 md:w-auto md:flex-none">
             {/* Search can go here */}
           </div>
-          <nav className="flex items-center space-x-2">
-            <Button variant="ghost" size="icon" onClick={handleShare}>
+          <nav className="flex items-center space-x-1">
+             <Button variant="ghost" size="icon" onClick={handleShare}>
               <Share2 className="h-5 w-5" />
               <span className="sr-only">Compartir</span>
             </Button>
-            <Button asChild variant="ghost" size="icon">
+            <Button asChild variant="ghost" size="icon" className="relative">
               <Link href="/cart">
                 <ShoppingCart className="h-5 w-5" />
                 {itemCount > 0 && (
-                  <Badge variant="destructive" className="absolute top-0 right-0 h-5 w-5 p-0 flex items-center justify-center text-xs">
+                  <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs">
                     {itemCount}
                   </Badge>
                 )}
