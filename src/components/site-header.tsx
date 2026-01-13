@@ -49,76 +49,87 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-20 items-center">
-        <div className="mr-4 hidden md:flex">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
-            {logo ? (
-              <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
-            ) : (
-              <>
-                <JamonIcon className="h-8 w-8 text-primary" />
-                <span className="hidden font-bold sm:inline-block font-headline text-lg">
-                  FCT Gourmet
-                </span>
-              </>
-            )}
-          </Link>
-          <nav className="flex items-center space-x-6 text-sm font-medium">
-            {navLinks.map(({ href, label }) => (
-              <Link
-                key={label}
-                href={href}
-                className="transition-colors hover:text-primary text-foreground/80"
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="md:hidden"
-              aria-label="Toggle Navigation"
-            >
-              <Menu className="h-6 w-6" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left">
-            <div className="flex flex-col space-y-4">
-              <Link href="/" className="flex items-center space-x-2">
-                {logo ? (
-                  <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
-                ) : (
-                  <>
-                    <JamonIcon className="h-8 w-8 text-primary" />
-                    <span className="font-bold font-headline text-lg">FCT Gourmet</span>
-                  </>
-                )}
-              </Link>
-              <nav className="flex flex-col space-y-2">
-                {navLinks.map(({ href, label }) => (
-                  <Link
-                    key={label}
-                    href={href}
-                    className="px-2 py-1 text-lg"
-                  >
-                    {label}
-                  </Link>
-                ))}
-              </nav>
-            </div>
-          </SheetContent>
-        </Sheet>
-        
-        <div className="flex flex-1 items-center justify-end space-x-2">
-          <div className="w-full flex-1 md:w-auto md:flex-none">
-            {/* Search can go here */}
+      <div className="container flex h-20 items-center justify-between">
+        <div className="flex items-center">
+          <div className="mr-4 hidden md:flex">
+            <Link href="/" className="mr-6 flex items-center space-x-2">
+              {logo ? (
+                <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
+              ) : (
+                <>
+                  <JamonIcon className="h-8 w-8 text-primary" />
+                  <span className="hidden font-bold sm:inline-block font-headline text-lg">
+                    FCT Gourmet
+                  </span>
+                </>
+              )}
+            </Link>
+            <nav className="flex items-center space-x-6 text-sm font-medium">
+              {navLinks.map(({ href, label }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  className="transition-colors hover:text-primary text-foreground/80"
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
           </div>
-          <nav className="flex items-center space-x-1">
+
+          <div className="md:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Toggle Navigation"
+                >
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left">
+                <div className="flex flex-col space-y-4">
+                  <Link href="/" className="flex items-center space-x-2">
+                    {logo ? (
+                      <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
+                    ) : (
+                      <>
+                        <JamonIcon className="h-8 w-8 text-primary" />
+                        <span className="font-bold font-headline text-lg">FCT Gourmet</span>
+                      </>
+                    )}
+                  </Link>
+                  <nav className="flex flex-col space-y-2">
+                    {navLinks.map(({ href, label }) => (
+                      <Link
+                        key={label}
+                        href={href}
+                        className="px-2 py-1 text-lg"
+                      >
+                        {label}
+                      </Link>
+                    ))}
+                  </nav>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+        
+        <div className="flex items-center space-x-2">
+          {/* Logo for mobile view */}
+          <div className="md:hidden">
+             <Link href="/" className="flex items-center">
+               {logo ? (
+                  <Image src={logo.imageUrl} alt="FCT Gourmet" width={120} height={35} className="object-contain" />
+                ) : (
+                   <JamonIcon className="h-8 w-8 text-primary" />
+                )}
+             </Link>
+          </div>
+          
+          <div className="flex items-center space-x-1">
              <Button variant="ghost" size="icon" onClick={handleShare}>
               <Share2 className="h-5 w-5" />
               <span className="sr-only">Compartir</span>
@@ -140,7 +151,7 @@ export function SiteHeader() {
                 <span className="sr-only">User Account</span>
               </Link>
             </Button>
-          </nav>
+          </div>
         </div>
       </div>
     </header>
