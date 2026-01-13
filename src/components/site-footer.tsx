@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { JamonIcon } from './icons';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -12,13 +11,8 @@ export function SiteFooter() {
       <div className="container py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="flex flex-col space-y-4">
           <Link href="/" className="flex items-center space-x-2">
-             {logo ? (
+             {logo && (
               <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
-            ) : (
-              <>
-                <JamonIcon className="h-6 w-6 text-primary" />
-                <span className="font-bold font-headline">FCT Gourmet</span>
-              </>
             )}
           </Link>
           <p className="text-sm text-muted-foreground">
@@ -62,3 +56,5 @@ export function SiteFooter() {
     </footer>
   );
 }
+
+    

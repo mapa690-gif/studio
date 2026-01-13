@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { JamonIcon } from './icons';
 import { useCart } from '@/hooks/use-cart';
 import { Badge } from './ui/badge';
 import { useToast } from '@/hooks/use-toast';
@@ -50,33 +49,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-20 items-center justify-between">
-        <div className="flex items-center">
-          <div className="mr-4 hidden md:flex">
-            <Link href="/" className="mr-6 flex items-center space-x-2">
-              {logo ? (
-                <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
-              ) : (
-                <>
-                  <JamonIcon className="h-8 w-8 text-primary" />
-                  <span className="hidden font-bold sm:inline-block font-headline text-lg">
-                    FCT Gourmet
-                  </span>
-                </>
-              )}
-            </Link>
-            <nav className="flex items-center space-x-6 text-sm font-medium">
-              {navLinks.map(({ href, label }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  className="transition-colors hover:text-primary text-foreground/80"
-                >
-                  {label}
-                </Link>
-              ))}
-            </nav>
-          </div>
-
+        <div className="flex items-center space-x-4">
           <div className="md:hidden">
             <Sheet>
               <SheetTrigger asChild>
@@ -91,13 +64,8 @@ export function SiteHeader() {
               <SheetContent side="left">
                 <div className="flex flex-col space-y-4">
                   <Link href="/" className="flex items-center space-x-2">
-                    {logo ? (
+                    {logo && (
                       <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
-                    ) : (
-                      <>
-                        <JamonIcon className="h-8 w-8 text-primary" />
-                        <span className="font-bold font-headline text-lg">FCT Gourmet</span>
-                      </>
                     )}
                   </Link>
                   <nav className="flex flex-col space-y-2">
@@ -115,16 +83,31 @@ export function SiteHeader() {
               </SheetContent>
             </Sheet>
           </div>
+
+          <Link href="/" className="flex items-center space-x-2">
+            {logo && (
+              <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="hidden md:block object-contain" />
+            )}
+          </Link>
+
+          <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
+            {navLinks.map(({ href, label }) => (
+              <Link
+                key={label}
+                href={href}
+                className="transition-colors hover:text-primary text-foreground/80"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
         </div>
         
         <div className="flex items-center space-x-2">
-          {/* Logo for mobile view */}
           <div className="md:hidden">
              <Link href="/" className="flex items-center">
-               {logo ? (
+               {logo && (
                   <Image src={logo.imageUrl} alt="FCT Gourmet" width={120} height={35} className="object-contain" />
-                ) : (
-                   <JamonIcon className="h-8 w-8 text-primary" />
                 )}
              </Link>
           </div>
@@ -157,3 +140,4 @@ export function SiteHeader() {
     </header>
   );
 }
+    
