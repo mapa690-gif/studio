@@ -50,43 +50,42 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-20 items-center justify-between">
         <div className="flex items-center space-x-4">
-          <div className="md:hidden">
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Toggle Navigation"
-                >
-                  <Menu className="h-6 w-6" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left">
-                <div className="flex flex-col space-y-4">
-                  <Link href="/" className="flex items-center space-x-2">
-                    {logo && (
-                      <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
-                    )}
-                  </Link>
-                  <nav className="flex flex-col space-y-2">
-                    {navLinks.map(({ href, label }) => (
-                      <Link
-                        key={label}
-                        href={href}
-                        className="px-2 py-1 text-lg"
-                      >
-                        {label}
-                      </Link>
-                    ))}
-                  </nav>
-                </div>
-              </SheetContent>
-            </Sheet>
-          </div>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="md:hidden"
+                aria-label="Toggle Navigation"
+              >
+                <Menu className="h-6 w-6" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left">
+              <div className="flex flex-col space-y-4">
+                <Link href="/" className="flex items-center space-x-2">
+                  {logo && (
+                    <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
+                  )}
+                </Link>
+                <nav className="flex flex-col space-y-2">
+                  {navLinks.map(({ href, label }) => (
+                    <Link
+                      key={label}
+                      href={href}
+                      className="px-2 py-1 text-lg"
+                    >
+                      {label}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+            </SheetContent>
+          </Sheet>
 
-          <Link href="/" className="flex items-center space-x-2">
-            {logo && (
-              <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="hidden md:block object-contain" />
+          <Link href="/" className="items-center space-x-2 md:flex">
+             {logo && (
+              <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
             )}
           </Link>
 
@@ -104,14 +103,6 @@ export function SiteHeader() {
         </div>
         
         <div className="flex items-center space-x-2">
-          <div className="md:hidden">
-             <Link href="/" className="flex items-center">
-               {logo && (
-                  <Image src={logo.imageUrl} alt="FCT Gourmet" width={120} height={35} className="object-contain" />
-                )}
-             </Link>
-          </div>
-          
           <div className="flex items-center space-x-1">
              <Button variant="ghost" size="icon" onClick={handleShare}>
               <Share2 className="h-5 w-5" />
