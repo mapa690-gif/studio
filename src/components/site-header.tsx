@@ -13,6 +13,8 @@ import { JamonIcon } from './icons';
 import { useCart } from '@/hooks/use-cart';
 import { Badge } from './ui/badge';
 import { useToast } from '@/hooks/use-toast';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Image from 'next/image';
 
 const navLinks = [
   { href: '/', label: 'Inicio' },
@@ -26,6 +28,7 @@ const navLinks = [
 export function SiteHeader() {
   const { itemCount } = useCart();
   const { toast } = useToast();
+  const logo = PlaceHolderImages.find((p) => p.id === 'main-logo');
 
   const handleShare = () => {
     const url = window.location.href;
@@ -49,10 +52,16 @@ export function SiteHeader() {
       <div className="container flex h-20 items-center">
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <JamonIcon className="h-8 w-8 text-primary" />
-            <span className="hidden font-bold sm:inline-block font-headline text-lg">
-              FCT Gourmet
-            </span>
+            {logo ? (
+              <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
+            ) : (
+              <>
+                <JamonIcon className="h-8 w-8 text-primary" />
+                <span className="hidden font-bold sm:inline-block font-headline text-lg">
+                  FCT Gourmet
+                </span>
+              </>
+            )}
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
             {navLinks.map(({ href, label }) => (
@@ -81,8 +90,14 @@ export function SiteHeader() {
           <SheetContent side="left">
             <div className="flex flex-col space-y-4">
               <Link href="/" className="flex items-center space-x-2">
-                <JamonIcon className="h-8 w-8 text-primary" />
-                <span className="font-bold font-headline text-lg">FCT Gourmet</span>
+                {logo ? (
+                  <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
+                ) : (
+                  <>
+                    <JamonIcon className="h-8 w-8 text-primary" />
+                    <span className="font-bold font-headline text-lg">FCT Gourmet</span>
+                  </>
+                )}
               </Link>
               <nav className="flex flex-col space-y-2">
                 {navLinks.map(({ href, label }) => (
