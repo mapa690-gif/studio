@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
@@ -56,5 +58,3 @@ export function SiteFooter() {
     </footer>
   );
 }
-
-    
