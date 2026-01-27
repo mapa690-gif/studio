@@ -14,20 +14,43 @@ import { Badge } from './ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
+import { useState, useEffect } from 'react';
 
-const navLinks = [
+const baseNavLinks = [
   { href: '/', label: 'Inicio' },
   { href: '/jamones', label: 'Catálogo' },
   { href: '/qui-som', label: 'Quiénes Somos' },
   { href: '/blog', label: 'Blog' },
   { href: '/contacto', label: 'Contacto' },
-  { href: '/tracking', label: 'Seguimiento' },
 ];
+
+const privateNavLinks = [
+  { href: '/tracking', label: 'Seguimiento' },
+  { href: '/documents', label: 'Albaranes' },
+];
+
 
 export function SiteHeader() {
   const { itemCount } = useCart();
   const { toast } = useToast();
   const logo = PlaceHolderImages.find((p) => p.id === 'main-logo');
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const checkLoginStatus = () => {
+      const userData = localStorage.getItem('userData');
+      setIsLoggedIn(!!userData);
+    };
+
+    checkLoginStatus();
+
+    window.addEventListener('storage', checkLoginStatus);
+    return () => {
+      window.removeEventListener('storage', checkLoginStatus);
+    };
+  }, []);
+
+  const navLinks = isLoggedIn ? [...baseNavLinks, ...privateNavLinks] : baseNavLinks;
 
   const handleShare = () => {
     const url = window.location.href;
