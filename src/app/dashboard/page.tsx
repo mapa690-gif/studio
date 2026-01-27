@@ -4,9 +4,10 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { User, Building, Briefcase, LogOut, Truck } from 'lucide-react';
+import { User, Building, Briefcase, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { AllShipments } from '@/components/all-shipments';
+import { ClientShipments } from '@/components/client-shipments';
 
 type UserData = {
   nom: string;
@@ -47,6 +48,9 @@ export default function DashboardPage() {
       </div>
     );
   }
+
+  const userRole = userData.rol.toLowerCase();
+  const isAdminOrWorker = ['treballador', 'admin', 'administrador'].includes(userRole);
 
   return (
     <div className="bg-background">
@@ -94,19 +98,10 @@ export default function DashboardPage() {
           </div>
           
           <main className="lg:col-span-2">
-            {userData.rol.toLowerCase() === 'treballador' ? (
+            {isAdminOrWorker ? (
                 <AllShipments />
             ) : (
-              <Card className="h-full flex flex-col items-center justify-center text-center p-8">
-                  <Truck className="h-16 w-16 text-primary mb-4" />
-                  <CardTitle className="font-headline text-2xl mb-2">Consulta els teus enviaments</CardTitle>
-                  <CardDescription className="mb-6 max-w-sm">
-                    Introdueix el teu codi de seguiment per veure l'estat actual del teu pernil.
-                  </CardDescription>
-                  <Button asChild size="lg">
-                    <Link href="/tracking">Anar a Seguiment d'Enviaments</Link>
-                  </Button>
-              </Card>
+              <ClientShipments userName={userData.nom} />
             )}
           </main>
         </div>
