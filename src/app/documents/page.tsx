@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FC } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -44,7 +44,6 @@ type Invoice = {
     unitPrice: number;
     quantity: number;
     discount: number;
-    taxRate: number;
     netTotal: number;
   }[];
   subtotal: number;
@@ -119,7 +118,7 @@ export default function DocumentsPage() {
           : documents.filter(doc => doc.usuari === currentUser.usuari);
         
         if (documents.length > 0 && filteredDocs.length === 0 && !isAdmin) {
-          console.warn(`L'usuari ${currentUser.usuari} no té documents. Mostrant tots per ser admin/treballador? ${isAdmin}`);
+          console.warn(`L'usuari ${currentUser.usuari} no té documents.`);
         }
 
         const groupedByInvoice = filteredDocs.reduce((acc, doc) => {
@@ -240,10 +239,10 @@ export default function DocumentsPage() {
                 <Printer className="mr-2" /> Imprimir PDF
             </Button>
         </div>
-        <Card id="zona-factura" className="p-8 mx-auto bg-white text-black font-sans shadow-lg">
-            <div className="grid grid-cols-2 gap-8 mb-10">
+        <Card id="zona-factura" className="p-8 mx-auto bg-white text-black font-sans shadow-lg max-w-4xl">
+            <header className="grid grid-cols-2 gap-8 mb-10">
                 <div>
-                    <Image src={OUR_COMPANY_DETAILS.logoUrl} alt="Logo" width={180} height={50} className="object-contain"/>
+                    <Image src={OUR_COMPANY_DETAILS.logoUrl} alt="Logo FCT Gourmet" width={180} height={50} className="object-contain"/>
                     <div className="mt-4 text-sm">
                         <p className="font-bold">{OUR_COMPANY_DETAILS.name}</p>
                         <p>{OUR_COMPANY_DETAILS.address}</p>
@@ -256,61 +255,69 @@ export default function DocumentsPage() {
                     <p className="text-lg mt-2">#{selectedInvoice.invoiceNumber}</p>
                     <p className="text-sm text-gray-600 mt-1">Data: {new Date(selectedInvoice.date).toLocaleDateString('es-ES')}</p>
                 </div>
-            </div>
+            </header>
 
-            <div className="bg-gray-100 p-4 rounded-lg mb-10">
+            <section className="bg-gray-100 p-4 rounded-lg mb-10">
                 <h3 className="font-semibold text-gray-600 mb-2">Client:</h3>
                 <p className="font-bold text-lg">{selectedInvoice.client.empresa}</p>
                 <p>NIF: {selectedInvoice.client.fiscalid}</p>
                 <p>{selectedInvoice.client.adreca}</p>
                 <p>Tel: {selectedInvoice.client.telefon}</p>
-            </div>
+            </section>
             
-            <Table className="text-sm">
-                <TableHeader>
-                    <TableRow className="bg-gray-200">
-                        <TableHead className="w-[60%]">Concepte</TableHead>
-                        <TableHead className="text-right">P. Unitari</TableHead>
-                        <TableHead className="text-center">Uds.</TableHead>
-                        <TableHead className="text-right">Total Net</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {selectedInvoice.lines.map((line, index) => (
-                        <TableRow key={index} className="border-b border-gray-200">
-                            <TableCell className="font-medium py-2">{line.concept}</TableCell>
-                            <TableCell className="text-right py-2">{line.unitPrice.toFixed(2)}€</TableCell>
-                            <TableCell className="text-center py-2">{line.quantity}</TableCell>
-                            <TableCell className="text-right py-2">{line.netTotal.toFixed(2)}€</TableCell>
-                        </TableRow>
-                    ))}
-                </TableBody>
-            </Table>
+            <main>
+              <Table className="text-sm">
+                  <TableHeader>
+                      <TableRow className="bg-gray-200">
+                          <TableHead className="w-[50%]">Concepte</TableHead>
+                          <TableHead className="text-right">P. Unitari</TableHead>
+                          <TableHead className="text-center">Uds.</TableHead>
+                          <TableHead className="text-right">Dte.</TableHead>
+                          <TableHead className="text-right">Total Net</TableHead>
+                      </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                      {selectedInvoice.lines.map((line, index) => (
+                          <TableRow key={index} className="border-b border-gray-200">
+                              <TableCell className="font-medium py-2">{line.concept}</TableCell>
+                              <TableCell className="text-right py-2">{line.unitPrice.toFixed(2)}€</TableCell>
+                              <TableCell className="text-center py-2">{line.quantity}</TableCell>
+                              <TableCell className="text-right py-2">{line.discount > 0 ? `${line.discount.toFixed(2)}%` : '-'}</TableCell>
+                              <TableCell className="text-right py-2 font-medium">{line.netTotal.toFixed(2)}€</TableCell>
+                          </TableRow>
+                      ))}
+                  </TableBody>
+              </Table>
+            </main>
             
-            <div className="flex justify-end mt-8">
+            <section className="flex justify-end mt-8">
                 <div className="w-full max-w-sm">
-                    <div className="grid grid-cols-2 gap-y-2 text-sm">
-                        <p>Subtotal:</p><p className="text-right">{selectedInvoice.subtotal.toFixed(2)}€</p>
+                    <div className="grid grid-cols-2 gap-y-2 text-sm mb-2">
+                        <p>Base Imposable:</p><p className="text-right font-medium">{selectedInvoice.subtotal.toFixed(2)}€</p>
+                    </div>
+                    <Separator className="my-2 bg-gray-300" />
+                     <div className="grid grid-cols-2 gap-y-2 text-sm">
                         {selectedInvoice.taxBreakdown.map(tax => (
-                          <React.Fragment key={tax.rate}>
-                            <p>IVA ({tax.rate}%):</p><p className="text-right">{tax.amount.toFixed(2)}€</p>
-                          </React.Fragment>
+                          <div key={tax.rate} className="contents">
+                            <p>Quota IVA ({tax.rate}% sobre {tax.base.toFixed(2)}€):</p>
+                            <p className="text-right">{tax.amount.toFixed(2)}€</p>
+                          </div>
                         ))}
                     </div>
                     <Separator className="my-2 bg-gray-300" />
                     <div className="grid grid-cols-2 gap-y-2 text-lg font-bold">
-                        <p>TOTAL:</p><p className="text-right">{selectedInvoice.grandTotal.toFixed(2)}€</p>
+                        <p>TOTAL A PAGAR:</p><p className="text-right">{selectedInvoice.grandTotal.toFixed(2)}€</p>
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <div className="mt-10 text-sm text-gray-600">
+            <section className="mt-10 text-sm text-gray-600">
                 <p><span className="font-semibold">Mètode de pagament:</span> {selectedInvoice.paymentMethod}</p>
-            </div>
+            </section>
 
-            <div className="mt-12 pt-4 border-t border-gray-300 text-xs text-gray-500 text-center">
+            <footer className="mt-12 pt-4 border-t border-gray-300 text-xs text-gray-500 text-center">
                 <p>{LEGAL_FOOTER_TEXT}</p>
-            </div>
+            </footer>
         </Card>
       </div>
     );
@@ -339,20 +346,22 @@ export default function DocumentsPage() {
             {invoices.map(invoice => (
               <Card key={invoice.invoiceNumber} className="hover:bg-card/80 transition-colors">
                 <CardHeader>
-                    <div className="flex justify-between items-start">
+                    <div className="flex flex-col md:flex-row justify-between items-start gap-4">
                         <div>
                             <CardTitle className="font-headline text-2xl text-primary">Factura #{invoice.invoiceNumber}</CardTitle>
                             <CardDescription>Data: {new Date(invoice.date).toLocaleDateString('es-ES')}</CardDescription>
+                            {currentUser?.rol.toLowerCase() !== 'client' && (
+                                <CardDescription>Client: {invoice.client.empresa}</CardDescription>
+                            )}
                         </div>
-                        <div className="text-right">
+                        <div className="text-left md:text-right">
                             <p className="text-2xl font-bold">{invoice.grandTotal.toFixed(2)}€</p>
-                            <p className="text-sm text-muted-foreground">Client: {invoice.client.empresa}</p>
                         </div>
                     </div>
                 </CardHeader>
                 <CardContent>
                     <Button onClick={() => setSelectedInvoice(invoice)}>
-                        <FileText className="mr-2" /> Veure Detall
+                        <FileText className="mr-2 h-4 w-4" /> Veure Detall
                     </Button>
                 </CardContent>
               </Card>
