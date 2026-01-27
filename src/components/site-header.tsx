@@ -37,19 +37,25 @@ export function SiteHeader() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
+    // This function checks if user data exists in localStorage.
     const checkLoginStatus = () => {
       const userData = localStorage.getItem('userData');
       setIsLoggedIn(!!userData);
     };
 
+    // Check status on initial mount.
     checkLoginStatus();
 
+    // Add event listener to check status on storage changes (e.g., login/logout in another tab).
     window.addEventListener('storage', checkLoginStatus);
+    
+    // Cleanup listener on component unmount.
     return () => {
       window.removeEventListener('storage', checkLoginStatus);
     };
   }, []);
 
+  // Conditionally create the navigation links array based on login status.
   const navLinks = isLoggedIn ? [...baseNavLinks, ...privateNavLinks] : baseNavLinks;
 
   const handleShare = () => {
