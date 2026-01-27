@@ -1,5 +1,6 @@
 'use client';
 
+import * as React from 'react';
 import Link from 'next/link';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
@@ -8,6 +9,12 @@ import Image from 'next/image';
 
 export function SiteFooter() {
   const logo = PlaceHolderImages.find((p) => p.id === 'main-logo');
+  const [year, setYear] = React.useState(new Date().getFullYear());
+
+  React.useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer className="bg-card text-card-foreground border-t">
       <div className="container py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -52,7 +59,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t">
         <div className="container py-4 text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} FCT Gourmet. Todos los derechos reservados.
+          © {year} FCT Gourmet. Todos los derechos reservados.
         </div>
       </div>
     </footer>
