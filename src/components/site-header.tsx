@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   Menu,
   ShoppingCart,
@@ -25,6 +26,7 @@ const baseNavLinks = [
 ];
 
 const privateNavLinks = [
+  { href: '/dashboard', label: 'Dashboard' },
   { href: '/tracking', label: 'Seguimiento' },
   { href: '/documents', label: 'Albaranes' },
 ];
@@ -35,6 +37,7 @@ export function SiteHeader() {
   const { toast } = useToast();
   const logo = PlaceHolderImages.find((p) => p.id === 'main-logo');
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     // This function checks if user data exists in localStorage.
@@ -43,7 +46,7 @@ export function SiteHeader() {
       setIsLoggedIn(!!userData);
     };
 
-    // Check status on initial mount.
+    // Check status on initial mount and on every path change.
     checkLoginStatus();
 
     // Add event listener to check status on storage changes (e.g., login/logout in another tab).
@@ -53,7 +56,7 @@ export function SiteHeader() {
     return () => {
       window.removeEventListener('storage', checkLoginStatus);
     };
-  }, []);
+  }, [pathname]);
 
   // Conditionally create the navigation links array based on login status.
   const navLinks = isLoggedIn ? [...baseNavLinks, ...privateNavLinks] : baseNavLinks;
@@ -149,7 +152,7 @@ export function SiteHeader() {
               </Link>
             </Button>
             <Button asChild variant="ghost" size="icon">
-              <Link href="/login">
+              <Link href={isLoggedIn ? "/dashboard" : "/login"}>
                 <User className="h-5 w-5" />
                 <span className="sr-only">User Account</span>
               </Link>
