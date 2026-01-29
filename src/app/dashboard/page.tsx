@@ -241,7 +241,8 @@ export default function DashboardPage() {
   if (isLoading || !userData) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
-        <p>Carregant dades...</p>
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <p className="ml-4">Carregant dades...</p>
       </div>
     );
   }
@@ -341,7 +342,7 @@ export default function DashboardPage() {
     );
   }
 
-  const userRole = userData.rol.toLowerCase();
+  const userRole = userData.rol.toLowerCase().trim();
   const isAdminOrWorker = ['treballador', 'admin', 'administrador'].includes(userRole);
 
   return (
