@@ -105,8 +105,25 @@ export default function DocumentsPage() {
           throw new Error('Error en la connexió amb la base de dades.');
         }
 
-        const documents: DocumentLine[] = await docsRes.json();
-        const users: UserData[] = await usersRes.json();
+        const documentsRaw: any[] = await docsRes.json();
+        const usersRaw: any[] = await usersRes.json();
+
+        // Sanitize keys by trimming whitespace
+        const sanitizeObjectKeys = <T extends {}>(data: any): T[] => {
+          if (!Array.isArray(data)) return [];
+          return data.map(item => {
+            const sanitizedItem: any = {};
+            for (const key in item) {
+              if (Object.prototype.hasOwnProperty.call(item, key)) {
+                sanitizedItem[key.trim()] = item[key];
+              }
+            }
+            return sanitizedItem as T;
+          });
+        };
+        
+        const documents: DocumentLine[] = sanitizeObjectKeys<DocumentLine>(documentsRaw);
+        const users: UserData[] = sanitizeObjectKeys<UserData>(usersRaw);
 
         const userMap = new Map(users.map(u => [u.nom, u]));
         
