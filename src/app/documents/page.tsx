@@ -61,7 +61,7 @@ const OUR_COMPANY_DETAILS = {
   nif: 'B-12345678',
   address: 'Calle Ficticia, 123, 08001 Barcelona, España',
   email: 'contacto@fct-gourmet.com',
-  logoUrl: '/logojamon.jpg'
+  logoUrl: '/logomarc.png'
 };
 
 const LEGAL_FOOTER_TEXT = 'FCT Gourmet S.L. inscrita en el Registro Mercantil de Barcelona. En cumplimiento de la Ley Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, le informamos que sus datos serán tratados con la finalidad de gestionar la relación comercial.';
@@ -131,11 +131,11 @@ export default function DocumentsPage() {
         const userMap = new Map(users.map(u => [u.usuari, u]));
         
         const authorizedRoles = ['treballador', 'admin', 'administrador'];
-        const isAdmin = authorizedRoles.includes(currentUser.rol.toLowerCase());
+        const isAdmin = currentUser && currentUser.rol && authorizedRoles.includes(currentUser.rol.trim().toLowerCase());
 
         const filteredDocs = isAdmin
           ? validDocuments
-          : validDocuments.filter(doc => doc.usuari === currentUser.usuari);
+          : validDocuments.filter(doc => doc.usuari?.trim() === currentUser.usuari?.trim());
 
         const groupedByInvoice = filteredDocs.reduce((acc, doc) => {
           if (!doc.num_factura) return acc;
