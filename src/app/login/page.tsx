@@ -16,6 +16,16 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
 
+  const sanitizeObjectKeys = (obj: any) => {
+    const sanitizedObj: any = {};
+    for (const key in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, key)) {
+            sanitizedObj[key.trim()] = obj[key];
+        }
+    }
+    return sanitizedObj;
+  };
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
@@ -31,7 +41,7 @@ export default function LoginPage() {
       const data = await response.json();
 
       if (data.length > 0) {
-        const user = data[0];
+        const user = sanitizeObjectKeys(data[0]);
         const userDataToStore = {
             treballador: user.treballador,
             empresa: user.empresa,
