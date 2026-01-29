@@ -32,7 +32,7 @@ export default function LoginPage() {
 
       if (data.length > 0) {
         const user = data[0];
-        localStorage.setItem('userData', JSON.stringify({ nom: user.nom, empresa: user.empresa, rol: user.rol }));
+        localStorage.setItem('userData', JSON.stringify({ nom: user.nom, empresa: user.empresa, rol: user.rol, usuari: user.usuari }));
         router.push('/dashboard');
       } else {
         setError('Dades incorrectes');

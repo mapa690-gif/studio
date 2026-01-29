@@ -13,6 +13,7 @@ type UserData = {
   nom: string;
   empresa: string;
   rol: string;
+  usuari: string;
 };
 
 export default function DashboardPage() {
@@ -101,7 +102,7 @@ export default function DashboardPage() {
             {isAdminOrWorker ? (
                 <AllShipments />
             ) : (
-              <ClientShipments userName={userData.nom} />
+              <ClientShipments userName={userData.usuari} />
             )}
           </main>
         </div>

@@ -79,8 +79,7 @@ export default function DocumentsPage() {
       const storedData = localStorage.getItem('userData');
       if (storedData) {
         const parsedData = JSON.parse(storedData);
-        // El `usuari` para filtrar facturas es el `nom` en localStorage
-        setCurrentUser({ ...parsedData, usuari: parsedData.nom });
+        setCurrentUser(parsedData);
       } else {
         router.push('/login');
       }
@@ -129,7 +128,7 @@ export default function DocumentsPage() {
         // Filter out empty rows from the sheet
         const validDocuments = documents.filter(doc => doc.id && doc.num_factura);
 
-        const userMap = new Map(users.map(u => [u.nom, u]));
+        const userMap = new Map(users.map(u => [u.usuari, u]));
         
         const authorizedRoles = ['treballador', 'admin', 'administrador'];
         const isAdmin = authorizedRoles.includes(currentUser.rol.toLowerCase());
@@ -152,7 +151,7 @@ export default function DocumentsPage() {
           const clientData = userMap.get(firstLine.usuari);
 
           if (!clientData) {
-            console.error(`Client not found for user: ${firstLine.usuari}`);
+            console.warn(`Client not found for user: ${firstLine.usuari}`);
             return null;
           }
 
