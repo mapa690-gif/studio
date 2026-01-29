@@ -15,7 +15,7 @@ import Image from 'next/image';
 
 // Types from documents/page.tsx
 type UserData = {
-  nom: string;
+  treballador: string;
   empresa: string;
   rol: string;
   usuari: string;
@@ -137,7 +137,7 @@ export default function DashboardPage() {
         
         const validDocuments = documents.filter(doc => doc.id && doc.num_factura);
 
-        const userMap = new Map(users.map(u => [u.usuari, u]));
+        const userMap = new Map(users.map(u => [u.usuari.trim(), u]));
         
         const authorizedRoles = ['treballador', 'admin', 'administrador'];
         const isAdmin = userData && userData.rol && authorizedRoles.includes(userData.rol.trim().toLowerCase());
@@ -157,7 +157,7 @@ export default function DashboardPage() {
 
         const processedInvoices: Invoice[] = Array.from(groupedByInvoice.values()).map(group => {
           const firstLine = group[0];
-          const clientData = userMap.get(firstLine.usuari);
+          const clientData = userMap.get(firstLine.usuari.trim());
 
           if (!clientData) {
             console.warn(`Client not found for user: ${firstLine.usuari}`);
@@ -350,7 +350,7 @@ export default function DashboardPage() {
       <div className="container py-12 md:py-16">
         <header className="mb-12 text-center">
           <h1 className="text-4xl md:text-5xl font-bold font-headline text-primary">Àrea Client</h1>
-          <p className="mt-4 text-lg text-muted-foreground">Benvingut, {userData.nom}. Gestiona la teva informació i activitat.</p>
+          <p className="mt-4 text-lg text-muted-foreground">Benvingut, {userData.treballador}. Gestiona la teva informació i activitat.</p>
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -365,7 +365,7 @@ export default function DashboardPage() {
                   <User className="h-6 w-6 text-primary" />
                   <div>
                     <p className="text-sm text-muted-foreground">Nom Complet</p>
-                    <p className="font-semibold">{userData.nom}</p>
+                    <p className="font-semibold">{userData.treballador}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
