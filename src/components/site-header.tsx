@@ -26,9 +26,7 @@ const baseNavLinks = [
 ];
 
 const privateNavLinks = [
-  { href: '/dashboard', label: 'Dashboard' },
-  { href: '/tracking', label: 'Seguimiento' },
-  { href: '/documents', label: 'Albaranes' },
+  { href: '/dashboard', label: 'Área Cliente' },
 ];
 
 
