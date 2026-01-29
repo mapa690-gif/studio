@@ -22,6 +22,7 @@ type UserData = {
 };
 
 type DocumentLine = {
+  id: string;
   num_factura: string;
   data: string;
   usuari: string;
@@ -97,7 +98,7 @@ export default function DocumentsPage() {
       setError(null);
       try {
         const [docsRes, usersRes] = await Promise.all([
-          fetch('https://sheetdb.io/api/v1/da08cqikrhmpb'),
+          fetch('https://sheetdb.io/api/v1/da08cqikrhmpb?sheet=documents'),
           fetch('https://sheetdb.io/api/v1/da08cqikrhmpb?sheet=usuaris'),
         ]);
 
@@ -124,6 +125,9 @@ export default function DocumentsPage() {
         
         const documents: DocumentLine[] = sanitizeObjectKeys<DocumentLine>(documentsRaw);
         const users: UserData[] = sanitizeObjectKeys<UserData>(usersRaw);
+        
+        // Filter out empty rows from the sheet
+        const validDocuments = documents.filter(doc => doc.id && doc.num_factura);
 
         const userMap = new Map(users.map(u => [u.nom, u]));
         
@@ -131,12 +135,8 @@ export default function DocumentsPage() {
         const isAdmin = authorizedRoles.includes(currentUser.rol.toLowerCase());
 
         const filteredDocs = isAdmin
-          ? documents
-          : documents.filter(doc => doc.usuari === currentUser.usuari);
-        
-        if (documents.length > 0 && filteredDocs.length === 0 && !isAdmin) {
-          console.warn(`L'usuari ${currentUser.usuari} no té documents.`);
-        }
+          ? validDocuments
+          : validDocuments.filter(doc => doc.usuari === currentUser.usuari);
 
         const groupedByInvoice = filteredDocs.reduce((acc, doc) => {
           if (!doc.num_factura) return acc;
