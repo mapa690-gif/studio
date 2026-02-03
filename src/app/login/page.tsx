@@ -20,7 +20,7 @@ export default function LoginPage() {
     const sanitizedObj: any = {};
     for (const key in obj) {
         if (Object.prototype.hasOwnProperty.call(obj, key)) {
-            sanitizedObj[key.trim()] = obj[key];
+            sanitizedObj[key.trim().toLowerCase()] = obj[key];
         }
     }
     return sanitizedObj;
@@ -43,12 +43,13 @@ export default function LoginPage() {
       if (data.length > 0) {
         const user = sanitizeObjectKeys(data[0]);
         const userDataToStore = {
-            treballador: user.treballador,
-            empresa: user.empresa,
-            rol: user.rol,
-            usuari: user.usuari.trim()
+            treballador: user.treballador || 'Usuari',
+            empresa: user.empresa || '',
+            rol: user.rol || 'client',
+            usuari: (user.usuari || usuari).toString().trim()
         };
         localStorage.setItem('userData', JSON.stringify(userDataToStore));
+        window.dispatchEvent(new Event('storage'));
         router.push('/dashboard');
       } else {
         setError('Dades incorrectes');
@@ -63,10 +64,10 @@ export default function LoginPage() {
   return (
     <div className="bg-background">
       <div className="container flex items-center justify-center min-h-[calc(100vh-8rem)] py-12">
-        <Card className="w-full max-w-md">
+        <Card className="w-full max-w-md border-primary/20 bg-card/50 backdrop-blur">
           <CardHeader className="text-center">
-            <CardTitle className="text-3xl font-bold font-headline">Inicia Sessió</CardTitle>
-            <CardDescription>Accedeix al teu panell de control.</CardDescription>
+            <CardTitle className="text-3xl font-bold font-headline text-primary">Inicia Sessió</CardTitle>
+            <CardDescription>Accedeix al teu panell de control gourmet.</CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -79,6 +80,7 @@ export default function LoginPage() {
                   value={usuari}
                   onChange={(e) => setUsuari(e.target.value)}
                   required
+                  className="bg-background/50 border-primary/20 focus:border-primary"
                 />
               </div>
               <div className="space-y-2">
@@ -90,6 +92,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
+                  className="bg-background/50 border-primary/20 focus:border-primary"
                 />
               </div>
               
@@ -99,7 +102,7 @@ export default function LoginPage() {
                 </Alert>
               )}
 
-              <Button type="submit" disabled={isLoading} className="w-full" size="lg">
+              <Button type="submit" disabled={isLoading} className="w-full bg-primary text-primary-foreground hover:bg-primary/90" size="lg">
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-5 w-5 animate-spin" />

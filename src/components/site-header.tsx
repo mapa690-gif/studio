@@ -29,7 +29,6 @@ const privateNavLinks = [
   { href: '/dashboard', label: 'Área Cliente' },
 ];
 
-
 export function SiteHeader() {
   const { itemCount } = useCart();
   const { toast } = useToast();
@@ -38,25 +37,20 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   useEffect(() => {
-    // This function checks if user data exists in localStorage.
     const checkLoginStatus = () => {
       const userData = localStorage.getItem('userData');
       setIsLoggedIn(!!userData);
     };
 
-    // Check status on initial mount and on every path change.
     checkLoginStatus();
 
-    // Add event listener to check status on storage changes (e.g., login/logout in another tab).
     window.addEventListener('storage', checkLoginStatus);
     
-    // Cleanup listener on component unmount.
     return () => {
       window.removeEventListener('storage', checkLoginStatus);
     };
   }, [pathname]);
 
-  // Conditionally create the navigation links array based on login status.
   const navLinks = isLoggedIn ? [...baseNavLinks, ...privateNavLinks] : baseNavLinks;
 
   const handleShare = () => {
@@ -64,7 +58,7 @@ export function SiteHeader() {
     navigator.clipboard.writeText(url).then(() => {
       toast({
         title: "¡Enlace copiado!",
-        description: "Ya puedes compartir la página donde quieras.",
+        description: "Ya puedes compartir la experiencia gourmet.",
       });
     }).catch(err => {
       console.error('Failed to copy: ', err);
@@ -77,7 +71,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-primary/10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-20 items-center justify-between">
         <div className="flex items-center space-x-4">
           <Sheet>
@@ -85,13 +79,13 @@ export function SiteHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden"
+                className="md:hidden text-primary"
                 aria-label="Toggle Navigation"
               >
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left">
+            <SheetContent side="left" className="bg-card">
               <div className="flex flex-col space-y-4">
                 <Link href="/" className="flex items-center space-x-2">
                   {logo && (
@@ -103,7 +97,7 @@ export function SiteHeader() {
                     <Link
                       key={label}
                       href={href}
-                      className="px-2 py-1 text-lg"
+                      className="px-2 py-1 text-lg hover:text-primary transition-colors"
                     >
                       {label}
                     </Link>
@@ -124,7 +118,7 @@ export function SiteHeader() {
               <Link
                 key={label}
                 href={href}
-                className="transition-colors hover:text-primary text-foreground/80"
+                className={`transition-colors hover:text-primary ${pathname === href ? 'text-primary font-bold' : 'text-foreground/80'}`}
               >
                 {label}
               </Link>
@@ -134,22 +128,22 @@ export function SiteHeader() {
         
         <div className="flex items-center space-x-2">
           <div className="flex items-center space-x-1">
-             <Button variant="ghost" size="icon" onClick={handleShare}>
+             <Button variant="ghost" size="icon" onClick={handleShare} className="text-primary hover:text-primary/80">
               <Share2 className="h-5 w-5" />
               <span className="sr-only">Compartir</span>
             </Button>
-            <Button asChild variant="ghost" size="icon" className="relative">
+            <Button asChild variant="ghost" size="icon" className="relative text-primary hover:text-primary/80">
               <Link href="/cart">
                 <ShoppingCart className="h-5 w-5" />
                 {itemCount > 0 && (
-                  <Badge variant="destructive" className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-xs">
+                  <Badge className="absolute -top-1 -right-1 h-5 w-5 p-0 flex items-center justify-center text-[10px] bg-primary text-primary-foreground border-none">
                     {itemCount}
                   </Badge>
                 )}
                 <span className="sr-only">Shopping Cart</span>
               </Link>
             </Button>
-            <Button asChild variant="ghost" size="icon">
+            <Button asChild variant="ghost" size="icon" className="text-primary hover:text-primary/80">
               <Link href={isLoggedIn ? "/dashboard" : "/login"}>
                 <User className="h-5 w-5" />
                 <span className="sr-only">User Account</span>
@@ -161,4 +155,3 @@ export function SiteHeader() {
     </header>
   );
 }
-    
