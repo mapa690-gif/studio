@@ -44,6 +44,7 @@ export function SiteHeader() {
 
     checkLoginStatus();
 
+    // Listen for storage changes from other tabs or same tab updates
     window.addEventListener('storage', checkLoginStatus);
     
     return () => {
@@ -54,6 +55,7 @@ export function SiteHeader() {
   const navLinks = isLoggedIn ? [...baseNavLinks, ...privateNavLinks] : baseNavLinks;
 
   const handleShare = () => {
+    if (typeof window === 'undefined') return;
     const url = window.location.href;
     navigator.clipboard.writeText(url).then(() => {
       toast({
@@ -71,7 +73,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-primary/10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-primary/20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-20 items-center justify-between">
         <div className="flex items-center space-x-4">
           <Sheet>
@@ -79,13 +81,13 @@ export function SiteHeader() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden text-primary"
+                className="md:hidden text-primary hover:bg-primary/10"
                 aria-label="Toggle Navigation"
               >
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="bg-card">
+            <SheetContent side="left" className="bg-card border-r border-primary/10">
               <div className="flex flex-col space-y-4">
                 <Link href="/" className="flex items-center space-x-2">
                   {logo && (
@@ -97,7 +99,7 @@ export function SiteHeader() {
                     <Link
                       key={label}
                       href={href}
-                      className="px-2 py-1 text-lg hover:text-primary transition-colors"
+                      className="px-2 py-1 text-lg hover:text-primary transition-colors font-body"
                     >
                       {label}
                     </Link>
@@ -107,7 +109,7 @@ export function SiteHeader() {
             </SheetContent>
           </Sheet>
 
-          <Link href="/" className="items-center space-x-2 md:flex">
+          <Link href="/" className="items-center space-x-2 hidden md:flex">
              {logo && (
               <Image src={logo.imageUrl} alt="FCT Gourmet" width={140} height={40} className="object-contain" />
             )}
@@ -118,7 +120,7 @@ export function SiteHeader() {
               <Link
                 key={label}
                 href={href}
-                className={`transition-colors hover:text-primary ${pathname === href ? 'text-primary font-bold' : 'text-foreground/80'}`}
+                className={`transition-colors hover:text-primary font-body ${pathname === href ? 'text-primary font-bold' : 'text-foreground/80'}`}
               >
                 {label}
               </Link>
@@ -128,11 +130,11 @@ export function SiteHeader() {
         
         <div className="flex items-center space-x-2">
           <div className="flex items-center space-x-1">
-             <Button variant="ghost" size="icon" onClick={handleShare} className="text-primary hover:text-primary/80">
+             <Button variant="ghost" size="icon" onClick={handleShare} className="text-primary hover:text-primary/80 hover:bg-primary/10">
               <Share2 className="h-5 w-5" />
               <span className="sr-only">Compartir</span>
             </Button>
-            <Button asChild variant="ghost" size="icon" className="relative text-primary hover:text-primary/80">
+            <Button asChild variant="ghost" size="icon" className="relative text-primary hover:text-primary/80 hover:bg-primary/10">
               <Link href="/cart">
                 <ShoppingCart className="h-5 w-5" />
                 {itemCount > 0 && (
@@ -143,7 +145,7 @@ export function SiteHeader() {
                 <span className="sr-only">Shopping Cart</span>
               </Link>
             </Button>
-            <Button asChild variant="ghost" size="icon" className="text-primary hover:text-primary/80">
+            <Button asChild variant="ghost" size="icon" className="text-primary hover:text-primary/80 hover:bg-primary/10">
               <Link href={isLoggedIn ? "/dashboard" : "/login"}>
                 <User className="h-5 w-5" />
                 <span className="sr-only">User Account</span>

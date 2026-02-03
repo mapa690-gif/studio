@@ -9,14 +9,15 @@ import Image from 'next/image';
 
 export function SiteFooter() {
   const logo = PlaceHolderImages.find((p) => p.id === 'main-logo');
-  const [year, setYear] = React.useState(new Date().getFullYear());
+  // Initialize with a static value to avoid hydration mismatch
+  const [year, setYear] = React.useState<number>(2024);
 
   React.useEffect(() => {
     setYear(new Date().getFullYear());
   }, []);
 
   return (
-    <footer className="bg-card text-card-foreground border-t">
+    <footer className="bg-card text-card-foreground border-t border-primary/10">
       <div className="container py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="flex flex-col space-y-4">
           <Link href="/" className="flex items-center space-x-2">
@@ -30,7 +31,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h3 className="font-headline font-semibold mb-4">Navegación</h3>
+          <h3 className="font-headline font-semibold mb-4 text-primary">Navegación</h3>
           <ul className="space-y-2">
             <li><Link href="/jamones" className="text-sm hover:text-primary transition-colors">Catálogo</Link></li>
             <li><Link href="/blog" className="text-sm hover:text-primary transition-colors">Blog</Link></li>
@@ -40,7 +41,7 @@ export function SiteFooter() {
         </div>
         
         <div>
-          <h3 className="font-headline font-semibold mb-4">Legal</h3>
+          <h3 className="font-headline font-semibold mb-4 text-primary">Legal</h3>
           <ul className="space-y-2">
             <li><Link href="/legal/aviso-legal" className="text-sm hover:text-primary transition-colors">Aviso Legal</Link></li>
             <li><Link href="/legal/privacidad" className="text-sm hover:text-primary transition-colors">Política de Privacidad</Link></li>
@@ -49,15 +50,15 @@ export function SiteFooter() {
         </div>
         
         <div>
-          <h3 className="font-headline font-semibold mb-4">Newsletter</h3>
+          <h3 className="font-headline font-semibold mb-4 text-primary">Newsletter</h3>
           <p className="text-sm text-muted-foreground mb-2">Suscríbete y recibe ofertas exclusivas.</p>
           <form className="flex space-x-2">
-            <Input type="email" placeholder="tu@email.com" className="bg-background" />
+            <Input type="email" placeholder="tu@email.com" className="bg-background border-primary/20" />
             <Button type="submit">Suscribir</Button>
           </form>
         </div>
       </div>
-      <div className="border-t">
+      <div className="border-t border-primary/10">
         <div className="container py-4 text-center text-sm text-muted-foreground">
           © {year} FCT Gourmet. Todos los derechos reservados.
         </div>
