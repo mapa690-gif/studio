@@ -120,14 +120,14 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container">
           <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
-             <div className="order-2 md:order-1 aspect-video rounded-lg overflow-hidden shadow-2xl border border-primary/20">
+             <div className="order-2 md:order-1 rounded-lg overflow-hidden shadow-2xl border border-primary/20">
               {shippingImage && (
                  <Image
                   src={shippingImage.imageUrl}
                   alt={shippingImage.description}
                   width={800}
                   height={600}
-                  className="object-cover"
+                  className="w-full h-auto object-contain"
                   data-ai-hint={shippingImage.imageHint}
                 />
               )}
@@ -168,7 +168,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <Button asChild className="mt-4 bg-primary text-primary-foreground hover:bg-primary/90">
+              <Button asChild className="mt-4 bg-primary text-primary-foreground hover:bg-primary/90" size="lg">
                 <Link href="/tracking">Localizar mi pedido</Link>
               </Button>
             </div>
